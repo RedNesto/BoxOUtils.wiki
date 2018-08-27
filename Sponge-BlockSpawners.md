@@ -1,13 +1,13 @@
-# Sponge - Custom Drops
+# Sponge - Block Spawners
 
-The Block Spawners lets you decide which block can spawn mobs. The configuration file for this feature is called `blockspawners.conf`
+The Block Spawners lets you decide which block can spawn what mobs. The configuration file for this feature is called `blockspawners.conf`
 
-By default, the Block Spawners is disabled (like all this plugin's features). To enable it, go into the plugin's
- configuration directory and open the blockspawners.conf file, then set `enabled` on `true`; that's it!
+By default, Block Spawners are disabled (like all this plugin's features). To enable it, go into the plugin's
+ configuration directory and open the `blockspawners.conf` file, then set `enabled` on `true`; that's it!
  
-Now you have enabled this feature, you can start configuring it.
+Now that you have enabled this feature, you can start configuring it.
 
-# Defining a custom Block Spawner
+## Defining a custom Block Spawner
 
 Now, make a new category called `blocks`, inside it you can put any category you want which have for name the item ID of the target block, like `"minecraft:iron_ore"`.
 
@@ -50,7 +50,7 @@ blocks {
 }
 ```
 
-You can also define the quantity of mobs of the same kind to spawn using `quantity` with the syntax `min-max`:
+You can also define the quantity of mobs of the same kind to spawn using `quantity` with a `min-max` syntax:
 
 ```
 enabled=true
