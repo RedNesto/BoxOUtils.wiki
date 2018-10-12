@@ -38,7 +38,8 @@ blocks {
 ```
 
 Inside the `drops` array we create an object (category) with the property `type` (the Minecraft **item** ID of the item to drop).
-You can also use [FileInventories](https://github.com/RedNesto/FileInventories) for more control over items with the property `file_inv_id`.
+You can also use [FileInventories](https://github.com/RedNesto/FileInventories) for more control over items with the property `file_inv_id` (which replaces the `type` property).
+
 We can also add a `chance`, which will define the chance of dropping this item, but this is optional.
 
 ```
@@ -116,3 +117,31 @@ blocks {
   }
 }
 ```
+
+One last thing, you can set the loot's `displayname`, with `&` color codes support.
+You can have a reference of all available color codes [here](https://minecraft.gamepedia.com/Formatting_codes#Color_codes) and formatting codes [here](https://minecraft.gamepedia.com/Formatting_codes#Formatting_codes).
+
+You will just have to replace `§` by `&`:
+
+```
+enabled=true
+blocks {
+  "minecraft:iron_ore" {
+    experience=5
+    overwrite=true
+    drops=[
+      {
+        type="minecraft:cobblestone"
+        chance=25
+      }
+      {
+        type="minecraft:ingot"
+        displayname="&7&oSilver"
+        quantity=2-4
+      }
+    ]
+  }
+}
+```
+
+Note: if you place a _color_ code after a _formatting_ code, the formatting will be reset.

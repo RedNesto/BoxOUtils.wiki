@@ -1,6 +1,6 @@
 # Sponge - Block Spawners
 
-The Block Spawners lets you decide which block can spawn what mobs. The configuration file for this feature is called `blockspawners.conf`
+The Block Spawners lets you decide which block can spawn what mobs. The configuration file for this feature is called `blockspawners.conf`.
 
 By default, Block Spawners are disabled (like all this plugin's features). To enable it, go into the plugin's
  configuration directory and open the `blockspawners.conf` file, then set `enabled` on `true`; that's it!
@@ -40,7 +40,7 @@ We can also put a `chance`, which will define the chance of spawning the entitie
 enabled=true
 blocks {
   "minecraft:iron_ore" {
-    drops=[
+    spawns=[
       {
         type="minecraft:spider"
         chance=50
