@@ -1,8 +1,8 @@
 # Sponge - Custom Drops
 
 The Custom Drops lets you decide which block/mob drops what. There are two configuration files for this feature:
-- one for the blocks, called `blocksdrops.conf`;
-- the other one for the mobs, called `mobsdrops.conf`.
+- one for blocks, called `blocksdrops.conf`;
+- the other one for mobs, called `mobsdrops.conf`.
 
 By default, Custom Drops are disabled (like all this plugin's features). To enable it, go into the plugin's
  configuration directory and open the configuration file of the wanted feature, then set `enabled` on `true`; that's it!
@@ -145,3 +145,47 @@ blocks {
 ```
 
 Note: if you place a _color_ code after a _formatting_ code, the formatting will be reset.
+
+### Economy support
+
+You can set a given amount of money to give to players when breaking a block or killing an entity.
+
+Let's reuse the previous example:
+
+```
+enabled=true
+blocks {
+  "minecraft:iron_ore" {
+  }
+}
+```
+
+Now you can add the `money` category with the `amount` property to the block's property:
+
+```
+enabled=true
+blocks {
+  "minecraft:iron_ore" {
+    money {
+      amount=5-15
+    }
+  }
+}
+```
+
+This will add between 5 or 15 of the default currency to the player's account.
+
+You can also set a chance to give the previously configured amount of money, and a message to display when it has been successfully given:
+
+```
+enabled=true
+blocks {
+  "minecraft:iron_ore" {
+    money {
+      amount=5-15
+      chance=50
+      message="&aYou earned {money_amount}"
+    }
+  }
+}
+```
