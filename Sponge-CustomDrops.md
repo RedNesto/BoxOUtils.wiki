@@ -173,6 +173,21 @@ blocks {
 }
 ```
 
+The plugin also supports multiple currencies, you can use the `currency` property.
+The value is an ID in the format `pluginid:singular_currency_name` and **must** be surrounded with quotes, if not set it will use the default currency:
+
+```
+enabled=true
+blocks {
+  "minecraft:iron_ore" {
+    money {
+      amount=5-15
+      currency = "economylite:coin"
+    }
+  }
+}
+```
+
 This will add between 5 or 15 of the default currency to the player's account.
 
 You can also set a chance to give the previously configured amount of money, and a message to display when it has been successfully given:
@@ -183,6 +198,7 @@ blocks {
   "minecraft:iron_ore" {
     money {
       amount=5-15
+      currency = "economylite:coin"
       chance=50
       message="&aYou earned {money_amount}"
     }
