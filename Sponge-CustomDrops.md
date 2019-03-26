@@ -38,7 +38,6 @@ blocks {
 ```
 
 Inside the `drops` array we create an object (category) with the property `type` (the Minecraft **item** ID of the item to drop).
-You can also use [FileInventories](https://github.com/RedNesto/FileInventories) for more control over items with the property `file_inv_id` (which replaces the `type` property).
 
 We can also add a `chance`, which will define the chance of dropping this item, but this is optional.
 
@@ -205,3 +204,28 @@ blocks {
   }
 }
 ```
+
+## Integrations
+
+Some plugins allows you to store snapshots of items and clone them as much as you want.
+
+Box O' Utils can use saved items of such plugins as drops, right now two plugins are supported:
+ [FileInventories](https://ore.spongepowered.org/RedNesto/FileInventories) and [ByteItems](https://ore.spongepowered.org/RandomByte/ByteItems).
+
+To use one of these plugins you have to add a `provider` besides a `type`.
+
+### FileInventories
+
+[Ore Page](https://ore.spongepowered.org/RedNesto/FileInventories)
+ 
+**Provider**: `provider = "file-inv"`
+
+`type` is the ID of the FileItem.
+
+### ByteItems
+
+[Ore Page](https://ore.spongepowered.org/RandomByte/ByteItems)
+ 
+**Provider**: `provider = "byte-items"`
+
+`type` is the ID of the item (the one used in the `/byteitems save` command).
