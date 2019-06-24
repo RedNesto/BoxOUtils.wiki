@@ -1,13 +1,13 @@
-# Spigot - FastHarvest
+# FastHarvest
 
-The FastHarvest allows players to right-click crops to harvest them, and seed automatically the target farmland.
+FastHarvest allows players to right-click crops to harvest them, and seed automatically the target farmland.
 
-By default, the FastHarvest is disabled (like all this plugin's features). To enable it, go into the plugin's
- configuration directory and open the fastharvest.conf file, then set `enabled` on `true`; that's it!
+By default, FastHarvest is disabled (like all this plugin's features). To enable it, go into the plugin's
+ configuration directory and open the `fastharvest.conf` file, then set `enabled` on `true`; that's it!
  
-You can find the default configuration [here](https://github.com/RedNesto/BoxOUtils/blob/master/spigot/src/main/resources/fastharvest.yml).
+You can find the default configuration [here](https://github.com/RedNesto/BoxOUtils/tree/master/sponge/src/main/resources/assets/box-o-utils/config/fastharvest.conf).
  
-Now you have enabled this feature, you can start configuring it.
+Now that you have enabled this feature, you can start configuring it.
 
 Each category is bound to a crop drop type (beetroot, beetroot_seed, carrot, etc...).
 

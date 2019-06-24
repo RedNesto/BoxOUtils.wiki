@@ -2,7 +2,11 @@
 
 This wiki is here to help you, as a server owner, to configure this plugin.
 
-The wiki is split into two main parts, one for Sponge, one for Spigot.
+## Configuration file
 
-- [Sponge Documentation](Sponge)
-- [Spigot Documentation](Spigot)
+In Sponge, the configuration file format is HOCON, so it is for this plugin, so you better know how are formatted HOCON files :p
+
+The following pages cover the plugin's configuration files:
+- [FastHarvest](FastHarvest)
+- [CustomDrops](CustomDrops)
+- [BlockSpawners](BlockSpawners)

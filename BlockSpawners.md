@@ -1,4 +1,4 @@
-# Sponge - Block Spawners
+# Block Spawners
 
 The Block Spawners lets you decide which block can spawn what mobs. The configuration file for this feature is called `blockspawners.conf`.
 

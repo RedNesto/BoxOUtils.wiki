@@ -1,4 +1,4 @@
-# Sponge - Custom Drops
+# Custom Drops
 
 The Custom Drops lets you decide which block/mob drops what. There are two configuration files for this feature:
 - one for blocks, called `blocksdrops.conf`;
