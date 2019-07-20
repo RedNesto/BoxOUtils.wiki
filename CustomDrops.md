@@ -145,6 +145,151 @@ blocks {
 
 Note: if you place a _color_ code after a _formatting_ code, the formatting will be reset.
 
+### Requirements
+
+Requirements are conditions that must be fulfilled for a CustomLoot or a [reuse](#reuse) to be processed.
+
+They are usually put in a property named `requirements`, and each requirement is a property where the key is the id of the requirement and the value its configuration,
+ which can be anything and depends on the requirement.
+
+The following are available out of the box:
+
+#### Data
+
+Checks data (e.g. skull type can be of a player, skeleton, zombie...) present on some game objects (blocks and entities are supported).
+
+The id will depend on the CustomLoot source:
+- for MobsDrops it will be `entity_data`
+- for BlocksDrops it will be `block_data`
+
+You can have something like this:
+
+```
+blocks {
+  "minecraft:skull" {
+    requirements {
+      block_data {
+        "skull_type"="minecraft:ender_dragon"
+      }
+    }
+    drops=[
+      {
+        quantity=1
+        type="minecraft:ender_pearl"
+        chance=5
+      }
+    ]
+  }
+}
+```
+  
+#### Permissions
+
+Checks if the player that caused the loot to drop has the configured permission.
+
+This configuration accepts a string or an array of string which are the permissions.
+
+The player only needs to have **one** of the configured permissions to fulfill the requirement.
+
+It looks like this:
+
+```
+blocks {
+  "minecraft:iron_ore" {
+    requirements {
+      permissions="a_permission"
+      # OR
+      permissions=[
+        "some_permission"
+        "another_permission"
+      ]
+    }
+  }
+}
+```
+
+#### Worlds
+
+Checks if the player that caused the loot to drop is in a configured world.
+
+This configuration accepts a string or an array of string which can be the world name or the world unique id (can be mixed in the same array).
+
+The player must be in **one** of the configured worlds to fulfill the requirement.
+
+It looks like this:
+
+```
+blocks {
+  "minecraft:iron_ore" {
+    requirements {
+      # vanilla overworld
+      worlds="world"
+      # OR
+      worlds=[
+        "world"
+        # Another world unique id
+        "dd944dc4-c21f-4093-a25f-2a52849be551"
+      ]
+    }
+  }
+}
+```
+
+#### Protected regions
+
+Checks if the broken block or killed mob is within specified regions.
+
+For now, GriefPrevention claims and UniverseGuard regions are supported.
+
+### Reuse
+
+What if you want to reuse drops ? Well, you can !
+
+The `reuse` category lets you decide what to do with original drops while keeping the items properties intact.
+
+Note that if `overwrite` is set to `true` (see above), items will not be reused.
+
+```
+enabled=true
+blocks {
+  "minecraft:iron_ore" {
+    experience=5
+    # If 'true' we would not be able to reuse drops
+    # You can omit this property since its default value is 'false'
+    overwrite=false
+    reuse {
+      # Fallback multiplier used for all drops not covered in 'items', optional
+      multiplier=2
+      items {
+        "minecraft:iron_ore".quantity=1-3
+        # OR you can set a multiplier
+        "minecraft:iron_ore".multiplier=3
+      }
+    }
+  }
+}
+```
+
+Reuses can also have [requirements](#requirements).
+
+It would look like this:
+
+```
+# In this example, players can be miners
+blocks {
+  "minecraft:iron_ore" {
+    reuse {
+      requirements {
+        # Miners have the permission jobs.miner
+        permissions="jobs.miner"
+      }
+      # Iron ore blocks will drop 2 ores only if the player is a miner (has the permission jobs.miner)
+      multiplier=2
+    }
+  }
+}
+```
+
 ### Economy support
 
 You can set a given amount of money to give to players when breaking a block or killing an entity.
