@@ -152,6 +152,47 @@ Requirements are conditions that must be fulfilled for a CustomLoot or a [reuse]
 They are usually put in a property named `requirements`, and each requirement is a property where the key is the id of the requirement and the value its configuration,
  which can be anything and depends on the requirement.
 
+A typical requirement would look like this:
+
+```
+blocks {
+  "minecraft:stone" {
+    requirements {
+      # There can be as much requirements as you want
+      # All of them must be fulfilled for the loot to be processed
+      a_requirement {
+        config-key="value"
+      }
+    }
+  }
+}
+```
+ 
+You can make several requirement groups. In this case only one of the group needs to be fulfilled for the processing to take place.
+
+```
+blocks {
+  "minecraft:stone" {
+    requirements=[
+      # This block is a group, all its requirements needs to be fulfilled for it to be fulfilled
+      # If this group is fulfilled then the loot is processed without testing the next group
+      {
+        a_requirement {
+          config-key="a possible value"
+        }
+        b_requirement="required value"
+      }
+      # If the previous group was not fulfilled then this one is tested and if fulfilled, the loot will be processed
+      {
+        a_requirement {
+          config-key="another possible value"
+        }
+      }
+    ]
+  }
+}
+```
+
 The following are available out of the box:
 
 #### Data
@@ -172,13 +213,6 @@ blocks {
         "skull_type"="minecraft:ender_dragon"
       }
     }
-    drops=[
-      {
-        quantity=1
-        type="minecraft:ender_pearl"
-        chance=5
-      }
-    ]
   }
 }
 ```
