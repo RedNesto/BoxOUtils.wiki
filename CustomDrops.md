@@ -273,7 +273,7 @@ blocks {
 
 Checks if the broken block or killed mob is within specified regions.
 
-For now, GriefPrevention claims and UniverseGuard regions are supported.
+For now, [GriefPrevention](https://ore.spongepowered.org/blood/GriefPrevention) claims and [UniverseGuard](https://ore.spongepowered.org/Francesco_Jimi/Universe-Guard) regions are supported.
 
 ### Reuse
 
