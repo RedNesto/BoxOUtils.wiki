@@ -145,6 +145,50 @@ blocks {
 
 Note: if you place a _color_ code after a _formatting_ code, the formatting will be reset.
 
+---
+
+It is also possible to execute commands:
+
+```
+blocks {
+  "minecraft:iron_ore" {
+    # For a single command you can write
+    commands="say {player.name} just mined an iron ore."
+    # For several commands
+    commands=[
+      "say {player.name} just mined an iron ore."
+      "give {player.name} minecraft:wool"
+    ]
+    # You can also decide what sends the command and apply requirements
+    commands {
+      command="help"
+      # Can be either SERVER or PLAYER. Default is SERVER
+      as=PLAYER
+      # This will only send this command if the player is in MyRegion
+      requirements {
+        griefprevention {
+          list-type=WHITELIST
+          regions=[
+            "MyRegion"
+          ]
+        }
+      }
+    }
+    # You can put as many as you want
+    commands=[
+      {
+        command="help"
+        as=PLAYER
+      }
+      {
+        command="list"
+        as=PLAYER
+      }
+    ]
+  }
+}
+```
+
 ### Requirements
 
 Requirements are conditions that must be fulfilled for a CustomLoot or a [reuse](#reuse) to be processed.
