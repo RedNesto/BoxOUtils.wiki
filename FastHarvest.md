@@ -1,6 +1,6 @@
 # FastHarvest
 
-FastHarvest allows players to right-click crops to harvest them, and seed automatically the target farmland.
+FastHarvest allows players to right-click crops to harvest them, and replant automatically the crop.
 
 By default, FastHarvest is disabled (like all this plugin's features). To enable it, go into the plugin's
  configuration directory and open the `fastharvest.conf` file, then set `enabled` on `true`; that's it!
@@ -9,16 +9,13 @@ You can find the default configuration [here](https://github.com/RedNesto/BoxOUt
  
 Now that you have enabled this feature, you can start configuring it.
 
-Each category is bound to a crop drop type (beetroot, beetroot_seed, carrot, etc...).
+`drop_in_world` specifies whether the drops should be placed in the world or directly on the player's inventory.
 
-In each of them, you can find 5 properties:
-- `chance` - the chance of dropping one item out of the `count`.
-- `chance_of` - the max chance of dropping one item.
-- `count` - the maximum number of items that can be dropped.
-- `fortune_factor` - multiplies the `count`.
-- `minimum` forces the algorithm to drop at least this value.
+`tools.enabled` specifies whether the other options of the `tools` category should be used.
 
-There is also a whitelist/blacklist system for tools that can fast harvest:
-- `enabled` - whether the list is active.
-- `is_whitelist` - `true` if the list should act as a whitelist, `false` otherwise.
-- `tools` - a list of all Minecraft item IDs this list should take account of.
+`tools.damage_on_use` specifies whether the tool used should be damaged by one point.
+
+`tools.is_whitelist` specifies whether the `tools.tools` list is a whitelist or a blacklist.
+
+`tools.tools` is a list of all tools that can be used to FastHarvest if `tools.is_whitelist` is true, or cannot be used if false.
+ Note `minecraft:air` means an empty hand.
