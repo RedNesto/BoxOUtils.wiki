@@ -260,7 +260,32 @@ blocks {
   }
 }
 ```
-  
+
+#### Enchantments
+
+Checks if the used item enchantments respects configured constraints:
+
+```
+blocks {
+  "minecraft:iron_ore" {
+    requirements {
+      enchantments {
+        # The items must have the efficiency enchantment
+        "minecraft:efficiency"=any
+        # The items must have efficiency 5
+        "minecraft:efficiency"=5
+        # The items must have efficiency 1 or 3
+        "minecraft:efficiency"=1;3
+        # The item must NOT have efficiency
+        "minecraft:efficiency"=disallow
+        # The item must not have efficiency 1, 2 or 3 
+        "minecraft:efficiency".disallow=1-3
+      }
+    }
+  }
+}
+```
+
 #### Permissions
 
 Checks if the player that caused the loot to drop has the configured permission.
