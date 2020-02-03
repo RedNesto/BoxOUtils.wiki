@@ -6,10 +6,10 @@ The Custom Drops lets you decide which block/mob drops what. There are two confi
 
 By default, Custom Drops are disabled (like all this plugin's features). To enable it, go into the plugin's
  configuration directory and open the configuration file of the wanted feature, then set `enabled` on `true`; that's it!
- 
+
 Now that you have enabled this feature, you can start configuring it.
- 
-During the rest of this page, we will talk about the blocks, but everything also applies to mobs (the options are the same), so instead of `blocks`, you would use `mobs`.
+
+From now on, we will only talk about the blocks, but everything also applies to mobs (the options are the same), so instead of `blocks`, you would use `mobs`.
 
 ## Defining Custom Drops
 
@@ -189,6 +189,28 @@ blocks {
 }
 ```
 
+---
+
+If you need a single type of block to have different loots you can use a list instead of a category.
+
+All items of the list whose requirements are fulfilled are processed.
+
+```
+enabled=true
+blocks {
+  "minecraft:iron_ore"=[
+    {
+      requirements.worlds="world1"
+      drops="minecraft:stone"
+    }
+    {
+      requirements.worlds="world2"
+      drops="minecraft:dirt"
+    }
+  ]
+}
+```
+
 ### Requirements
 
 Requirements are conditions that must be fulfilled for a CustomLoot or a [reuse](#reuse) to be processed.
@@ -211,7 +233,7 @@ blocks {
   }
 }
 ```
- 
+
 You can make several requirement groups. In this case only one of the group needs to be fulfilled for the processing to take place.
 
 ```
@@ -465,7 +487,7 @@ To use one of these plugins you have to add a `provider` besides a `type`.
 ### FileInventories
 
 [Ore Page](https://ore.spongepowered.org/RedNesto/FileInventories)
- 
+
 **Provider**: `provider = "file-inv"`
 
 `type` is the ID of the FileItem.
@@ -473,7 +495,7 @@ To use one of these plugins you have to add a `provider` besides a `type`.
 ### ByteItems
 
 [Ore Page](https://ore.spongepowered.org/RandomByte/ByteItems)
- 
+
 **Provider**: `provider = "byte-items"`
 
 `type` is the ID of the item (the one used in the `/byteitems save` command).
