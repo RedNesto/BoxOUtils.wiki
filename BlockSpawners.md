@@ -9,7 +9,8 @@ Now that you have enabled this feature, you can start configuring it.
 
 ## Defining a custom Block Spawner
 
-Now, make a new category called `blocks`, inside it you can put any category you want which have for name the item ID of the target block, like `"minecraft:iron_ore"`.
+Now, make a new category called `blocks`, inside it you can put any category you want which have for key the full
+ or [partial ID](CustomConfValues#partial-ids) of the target block, e.g. `"minecraft:iron_ore"`.
 
 The file looks like this now:
 

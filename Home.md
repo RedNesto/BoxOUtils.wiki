@@ -11,3 +11,5 @@ The following pages cover the plugin's configuration files:
 - [CropsControl](CropsControl)
 - [CustomDrops](CustomDrops)
 - [FastHarvest](FastHarvest)
+
+There is also a page covering [custom value formats](CustomConfValues.md) that can be used in the configurations.

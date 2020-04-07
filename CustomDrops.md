@@ -13,7 +13,8 @@ From now on, we will only talk about the blocks, but everything also applies to 
 
 ## Defining Custom Drops
 
-Now, make a new category called `blocks`, inside it you can put any category you want as long as the the key is the ID of the target block, like `"minecraft:iron_ore"` (be sure to include the quotes!).
+Now, make a new category called `blocks`, inside it you can put any category you want as long as the key is a full
+ or [partial ID](CustomConfValues#partial-ids), e.g. `"minecraft:iron_ore"` (be sure to include the quotes!).
 
 The file should look like this:
 
@@ -55,7 +56,7 @@ blocks {
 }
 ```
 
-You can stop here if you only want to drop a cobblestone 25% of the time we break an iron ore. But we can go further by giving experience for breaking the ore:
+You can stop here if you only want to drop a cobblestone 25% of the time we break an iron ore, but we can go further by giving experience for breaking the ore:
 
 ```
 enabled=true
