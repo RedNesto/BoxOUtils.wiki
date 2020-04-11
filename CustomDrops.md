@@ -416,6 +416,31 @@ blocks {
 }
 ```
 
+### Recipient
+
+The recipient is what receives drops, two are built-in:
+- `context-location`: the default one, drops will be spawned in the world where the triggering action took place
+- `player-inventory`: will place drops in the inventory of the player that did the action
+  - if no player is responsible for the loot then it will be dropped in the world like `context-location`
+
+If a loot does not use `context-location`, it will also redirect base drops to this recipient.
+This behaviour can be disabled by setting `base-drops-to-recipient` to `false`.
+
+```
+enabled=true
+blocks {
+  "minecraft:iron_ore" {
+    recipient=player-inventory
+    base-drops-to-recipient=false
+    # An alternative form for defining a recipient, can be used to configure it
+    recipient {
+      id=some-recipient
+      some-config="a value"
+    }
+  }
+}
+```
+
 ### Economy support
 
 You can set a given amount of money to give to players when breaking a block or killing an entity.
