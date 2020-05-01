@@ -262,6 +262,22 @@ blocks {
 
 The following are available out of the box:
 
+#### Biomes
+
+Restricts a loot to specific biomes.
+
+For example, to limit `iron_ore` custom loot to plains and oceans:
+
+```
+blocks {
+  "minecraft:iron_ore" {
+    requirements {
+      biomes=["minecraft:plains", "minecraft:ocean"]
+    }
+  }
+}
+```
+
 #### Data
 
 Checks data (e.g. skull type can be of a player, skeleton, zombie...) present on some game objects (blocks and entities are supported).
