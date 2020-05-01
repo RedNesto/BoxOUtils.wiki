@@ -1,8 +1,9 @@
 # Custom Drops
 
-The Custom Drops lets you decide which block/mob drops what. There are two configuration files for this feature:
-- one for blocks, called `blocksdrops.conf`;
-- the other one for mobs, called `mobsdrops.conf`.
+The Custom Drops lets you decide which block, mob or even fishing drops what. There are three configuration files for this feature:
+- `blocksdrops.conf` for blocks;
+- `mobsdrops.conf` for mobs;
+- `fishingdrops.conf` for fishing.
 
 By default, Custom Drops are disabled (like all this plugin's features). To enable it, go into the plugin's
  configuration directory and open the configuration file of the wanted feature, then set `enabled` on `true`; that's it!
@@ -10,6 +11,8 @@ By default, Custom Drops are disabled (like all this plugin's features). To enab
 Now that you have enabled this feature, you can start configuring it.
 
 From now on, we will only talk about the blocks, but everything also applies to mobs (the options are the same), so instead of `blocks`, you would use `mobs`.
+
+_Fishing is a bit different and directly takes a list of loots._
 
 ## Defining Custom Drops
 
