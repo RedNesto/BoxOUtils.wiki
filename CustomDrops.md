@@ -281,6 +281,21 @@ blocks {
 }
 ```
 
+### Caught Fish
+
+Allows to filter FishingDrops based on the type of fish that was caught.
+
+Only one fish of the specified type needs to match for the prerequisite to be fulfilled.
+
+Available fish types: `clownfish`, `cod`, `pufferfish`, `salmon`
+
+```
+loots={
+  requirements.caught-fish=cod
+  drops.type="iron_ingot"
+}
+```
+
 #### Data
 
 Checks data (e.g. skull type can be of a player, skeleton, zombie...) present on some game objects (blocks and entities are supported).
