@@ -29,13 +29,26 @@ blocks {
 }
 ```
 
-Then, we can define a custom drop inside the `drops` array. Since this is an array, we can put as many objects as we want:
+Then, we can define a custom drop inside the `drops` array. Since this is an array, we can put as many values as we want:
 
 ```
 enabled=true
 blocks {
   "minecraft:iron_ore" {
     drops=[
+      {
+        # configure a drop
+      }
+      {
+        # configure another drop
+      }
+    ]
+    # If you only need to drop one item you can simply do
+    drops="modid:itemid"
+    # Or of you want different items
+    drops=[
+      "modid:item1"
+      "modid:item2"
     ]
   }
 }
@@ -545,7 +558,45 @@ Some plugins allows you to store snapshots of items and clone them as much as yo
 Box O' Utils can use saved items of such plugins as drops, right now two plugins are supported:
  [FileInventories](https://ore.spongepowered.org/RedNesto/FileInventories) and [ByteItems](https://ore.spongepowered.org/RandomByte/ByteItems).
 
-To use one of these plugins you have to add a `provider` besides a `type`.
+To use one of these plugins you have to add a `provider` along the `type`.
+
+```
+blocks {
+  "minecraft:iron_ore" {
+    # The old syntax (can still be used if you prefer it)
+    drops=[
+      {
+        # Has a 20% chance of dropping a stone block
+        type="minecraft:stone"
+        chance=20
+      }
+      {
+        # This uses the a-provider to create a drop.
+        # rare_material can be an item with custom NBT if the provider supports it.
+        provider="a-provider"
+        type="rare_material"
+        chance=2
+      }
+    ]
+    # The new syntax, each object has a provider id as key and has a list of drops
+    drops {
+      # The default provider, in this case it only configures one drop
+      "vanilla" {
+        type="minecraft:cobblestone"
+      }
+      # Another provider, two drops are configured here
+      "a-provider"=[
+        # We can even mix objects and strings
+        "item1"
+        {
+          type="item_2"
+          chance=50
+        }
+      ]
+    }
+  }
+}
+```
 
 ### FileInventories
 
